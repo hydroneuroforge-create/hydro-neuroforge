@@ -81,6 +81,8 @@ export function track(event: string, params: Params = {}) {
   } else if (event === 'klik_whatsapp') {
     mapped = 'Contact'
     custom = false
+  } else if (event === 'ViewContent') {
+    custom = false
   }
 
   if (window.fbq) {
