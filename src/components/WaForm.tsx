@@ -43,7 +43,7 @@ export function WaForm({ place }: { place: string }) {
       return
     }
     const data = { ...d, diagnosis: d.diagnosis === 'Lainnya' ? other : d.diagnosis }
-    track('kirim_formulir', { place, age: d.age, diagnosis: data.diagnosis })
+    track('kirim_formulir', { place, page: location.pathname })
     const url = waUrl(formMessage(data))
     // Di HP (termasuk browser Instagram/Facebook) pindah langsung agar aplikasi WA terbuka
     if (matchMedia('(pointer: coarse)').matches) window.location.href = url

@@ -25,6 +25,13 @@ const PIXEL_ID = process.env.META_PIXEL_ID
 const TOKEN = process.env.META_CAPI_TOKEN
 const TEST_CODE = process.env.META_TEST_EVENT_CODE
 
+/** Hanya data non-pribadi ini yang boleh diteruskan ke Meta. Isi formulir tidak pernah ikut. */
+const ALLOWED_CUSTOM_DATA = ['place', 'page', 'content_name', 'content_category']
+
+function safeCustomData(data: Record<string, unknown> = {}): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(data ?? {}).filter(([k]) => ALLOWED_CUSTOM_DATA.includes(k)))
+}
+
 /** Ambil IP asli pengunjung dari header proxy Vercel. */
 function clientIp(req: { headers: Record<string, string | string[] | undefined> }): string | undefined {
   const raw = req.headers['x-forwarded-for'] ?? req.headers['x-real-ip']
@@ -78,7 +85,7 @@ export default async function handler(req: any, res: any) {
         event_source_url: body.event_source_url,
         action_source: body.action_source ?? 'website',
         user_data: userData,
-        custom_data: body.custom_data ?? {},
+        custom_data: safeCustomData(body.custom_data),
       },
     ],
   }
