@@ -45,11 +45,11 @@ export const site = {
   },
 
   hours: {
-    days: 'Setiap hari',
-    time: '08.00 – 17.00 WIB',
+    days: 'Senin – Sabtu',
+    time: '08.00 – 16.00 WIB',
     /** untuk data terstruktur Google */
     opens: '08:00',
-    closes: '17:00',
+    closes: '16:00',
   },
 
   /** Isi ID agar analitik aktif. Kosongkan ('') bila belum ada. */
